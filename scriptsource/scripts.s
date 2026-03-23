@@ -1,3 +1,3 @@
 #
-TOOLPACKPATH/toolpack1.2/util/summary | more
+TOOLPACKPATH/util/summary | more
 #

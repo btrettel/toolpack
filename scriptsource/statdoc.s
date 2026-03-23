@@ -10,51 +10,51 @@
 #
 #  Check command line validity.
 if ( $#argv < 3 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Invocation:
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 statdoc Fortran_source_file input_file output_file
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 input_file is a user-written template of a report that will be written
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 as output_file.  input_file has the form of a document containing troff
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 requests.  In the places in the document where information derived from
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 the symbol table is to be inserted, the user writes a special request
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 of the form '".al X"' where '"X"' indicates the information to be
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 inserted.  Following are the acceptable values for X showing the
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 nature of the information that will be inserted:
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 '_CALL   A graph of the subroutine and function calls'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 '_X      A simple cross-reference summary of subroutine and function calls'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 '_F      A full cross-reference summary of subroutine and function calls'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 '_CO     A report of COMMON block usage'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 '_SY     A list of symbols and their attributes'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 '_W      Warning and error messages about anomolous constructions'
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
+TOOLPACKPATH/util/echoerr ""
    exit
 endif
 #  Check that Fortran_source_file exists.
 if ( -e $1 == 0 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "'$1' does not exist."
    exit
 endif
 #  Check that input_file exists.
 if ( -e $2 == 0 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "'$2' does not exist."
    exit
 endif
@@ -64,7 +64,7 @@ endif
 if ( -e _.TOOLPACK == 0 ) then
    mkdir _.TOOLPACK
 else
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Toolpack-created directory '"_.TOOLPACK"' exists. \
 Remove with script '"discard"'.
    exit
@@ -83,20 +83,20 @@ set symb = _.ypsymb
 #  Comment index file name.
 set indx = _.lyindx
 #  Create the interprocess file IST.CMD and append parameters for ISTLY.
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 $src $cmt $tree $symb $indx
 #
 #  Invoke ISTLY.
 #
-TOOLPACKPATH/toolpack1.2/exec/istly.u
+TOOLPACKPATH/exec/istly.u
 #  If tool terminated with errors, advise user to obtain listing.  Exit.
 if ( `cat _.TOOLPACK/_.info` == -1 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 'Errors detected.  Invoke script "getlst" to obtain a listing showing'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 statement and token numbers.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
+TOOLPACKPATH/util/echoerr ""
    /bin/rm -r _.TOOLPACK
    exit
 endif
@@ -104,15 +104,15 @@ endif
 #  and file loading commands to input_file, and then expanding the macros.
 set repin = alin$$
 set scratch = scrch$$
-cat TOOLPACKPATH/toolpack1.2/util/Statdoc.Head $2 > _.TOOLPACK/$scratch
+cat TOOLPACKPATH/util/Statdoc.Head $2 > _.TOOLPACK/$scratch
 m4 _.TOOLPACK/$scratch > _.TOOLPACK/$repin
 #  Create the interprocess file IST.CMD and append parameters for ISTAL.
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 $repin \#$3
 #
 #  Invoke ISTAL.
 #
-TOOLPACKPATH/toolpack1.2/exec/istal.u
+TOOLPACKPATH/exec/istal.u
 #
 /bin/rm -r _.TOOLPACK
 #

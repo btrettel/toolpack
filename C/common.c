@@ -6,9 +6,7 @@
  
  
 #include <sys/time.h>
-#ifdef sgi
 #include <time.h>
-#endif
  
 /* mask and shift for VAX 11/750 */
 #define VPSHIFT  0

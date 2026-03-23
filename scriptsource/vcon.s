@@ -38,68 +38,68 @@
 #
 #  Check command line validity.
 if ( $#argv < 2 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Invocation:
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 "vcon <option> version_file source_file"
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 where option is one of
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 "  -u: Update (create) version_file using source_file as the"
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "      next (first) version.  User is invited to make comments."
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 "  -n: Same as -u except that user is not invited to make comments."
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 "  -e: If version_file exists, edit the most recent version and"
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "      update using the edited file as the next version.  If"
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "      version_file does not exist, invoke the editor to create"
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "      Version 1."
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 "  -r: version_file is assumed to exist and is reinitialized"
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "      with the latest version as Version 1."
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 "  -v[n]: Output version n to standard output.  If n is missing,"
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "      output the latest version."
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 "  -tY/M/D/H/m/S: Output version current as of year Y, month M,"
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "      day D, hour H, minute m, second S.  Least significant"
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "      units are 0 if omitted."
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 "  -d[n]: Output differences between version n-1 and version n."
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "      If n is missing, output all differences."
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 "  -c[n]: Output time created and comments appended when creating"
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "      version n.  If n is missing, output all comments."
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 "Note: source_file is required only with options -u and -n."
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
+TOOLPACKPATH/util/echoerr ""
    exit
 endif
 #  vcopt contains <option>.
 set vcopt = $1
 #  key contains u, n, e, r, v, t, d, or c depending on option.
-set key = `TOOLPACKPATH/toolpack1.2/util/char2 $vcopt`
+set key = `TOOLPACKPATH/util/char2 $vcopt`
 #  vcvers contains the name of the version file.
 set vcvers = $2
 #  srcdest contains the name of either the source or destination file.  The
@@ -113,7 +113,7 @@ set tmpsrc = src$$
 if ( -e _.TOOLPACK == 0 ) then
    mkdir _.TOOLPACK
 else
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Toolpack-created directory '"_.TOOLPACK"' exists. \
 Remove with script '"discard"'.
    exit
@@ -127,9 +127,9 @@ if ( $key == "e" ) then
 #  as $tmpsrc .  Edit $tmpsrc to produce a source file for updating or
 #  creating $vcvers .
    if ( -e $vcvers == 1 ) then
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 -v \#$vcvers $tmpsrc
-TOOLPACKPATH/toolpack1.2/exec/istvc.u
+TOOLPACKPATH/exec/istvc.u
    endif
 #  Edit $tmpsrc and make edited version a source file.
    onintr -
@@ -144,15 +144,15 @@ TOOLPACKPATH/toolpack1.2/exec/istvc.u
 else if ( $key == "r" ) then
 #  Reinitialize $vcvers with the latest version as Version 1.
    if ( -e $vcvers == 0 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Version file must exist.  To create a version file,
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 use option "-e" or option "-u".
       exit
    endif
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 -v \#$vcvers $tmpsrc
-TOOLPACKPATH/toolpack1.2/exec/istvc.u
+TOOLPACKPATH/exec/istvc.u
    /bin/rm $vcvers
    set srcdest = $tmpsrc
    set pfsflag = true
@@ -164,16 +164,16 @@ else if ( $key == "v" || $key == "t" ) then
 endif
 #  Create the interprocess file IST.CMD and append parameters for ISTVC.
 if ( $pfsflag == true ) then
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 $vcopt \#$vcvers $srcdest
 else
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 $vcopt \#$vcvers \#$srcdest
 endif
 #
 #  Invoke ISTVC.
 #
-TOOLPACKPATH/toolpack1.2/exec/istvc.u
+TOOLPACKPATH/exec/istvc.u
 #
 #  Remove the scratch file unless the changes are too complicated to create
 #  a new version.  In this case, ISTVC will terminate with a status of ERROR
@@ -186,10 +186,10 @@ TOOLPACKPATH/toolpack1.2/exec/istvc.u
 if ( `cat _.TOOLPACK/_.info` == -1 ) then
    if ( $key == "e" ) then
       cp _.TOOLPACK/$tmpsrc _.SAVEDFILE
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 'Edited source saved in "_.SAVEDFILE".'
    else if ( $key == "u" || $key == "n" ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "'$vcvers' not updated."
    endif
 endif

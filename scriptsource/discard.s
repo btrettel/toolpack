@@ -20,7 +20,7 @@ echo The file IST.CMD created by Toolpack has been removed.
    echo ""
 endif
 #
-if ( `TOOLPACKPATH/toolpack1.2/util/Tcrfil *` == 0 ) then
+if ( `TOOLPACKPATH/util/Tcrfil *` == 0 ) then
    exit
 else
 echo 'The following files were created by Toolpack.  Remove with "y":'

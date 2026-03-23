@@ -9,22 +9,22 @@
 #
 #  Check command line validity.
 if ( $#argv < 1 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Invocation:
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 getlst Fortran_source_file
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 Listing is sent to standard output and may be redirected to a file.
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Error/Warning messages are embedded in the listing.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
+TOOLPACKPATH/util/echoerr ""
    exit
 endif
 #  Check that Fortran_source_file exists.
 if ( -e $1 == 0 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "'$1' does not exist."
    exit
 endif
@@ -34,7 +34,7 @@ endif
 if ( -e _.TOOLPACK == 0 ) then
    mkdir _.TOOLPACK
 else
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Toolpack-created directory '"_.TOOLPACK"' exists. \
 Remove with script '"discard"'.
    exit
@@ -49,12 +49,12 @@ set cmt = cmt_gl
 #  Lexer token listing file name.
 set lst = lst_gl
 #  Create the interprocess file IST.CMD and append parameters for ISTLX.
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 $src $lst $tkn $cmt
 #
 #  Invoke ISTLX.
 #
-TOOLPACKPATH/toolpack1.2/exec/istlx.u
+TOOLPACKPATH/exec/istlx.u
 #
 echo ""
 echo In the following listing, the first number is the statement number and

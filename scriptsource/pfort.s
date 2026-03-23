@@ -10,20 +10,20 @@
 #
 #  Check command line validity.
 if ( $#argv == '0' ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Invocation:
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 pfort Fortran_source_file
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 Error/Warning messages sent to standard output and may be redirected to a file.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
+TOOLPACKPATH/util/echoerr ""
    exit
 endif
 #  Check that Fortran_source_file exists.
 if ( -e $1 == 0 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "'$1' does not exist."
    exit
 endif
@@ -33,7 +33,7 @@ endif
 if ( -e _.TOOLPACK == 0 ) then
    mkdir _.TOOLPACK
 else
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Toolpack-created directory '"_.TOOLPACK"' exists. \
 Remove with script '"discard"'.
    exit
@@ -52,31 +52,31 @@ set cmt = _.lacmt
 #  Comment index file name.
 set indx = _.laindx
 #  Create the interprocess file IST.CMD and append parameters for ISTLA.
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 $src $cmt $tree $symb $indx $attrib
 #
 #  Invoke ISTLA.
 #
-TOOLPACKPATH/toolpack1.2/exec/istla.u
+TOOLPACKPATH/exec/istla.u
 #
 #  If tool terminated with errors, advise user to obtain listing.  Exit.
 if ( `cat _.TOOLPACK/_.info` == -1 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 'Errors detected.  Invoke script "getlst" to obtain a listing showing'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 statement and token numbers.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
+TOOLPACKPATH/util/echoerr ""
    /bin/rm -r _.TOOLPACK
    exit
 endif
 #  Create the interprocess file IST.CMD and append parameters for ISTPF.
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 $tree $symb $attrib -
 #
 #  Invoke ISTPF.
 #
-TOOLPACKPATH/toolpack1.2/exec/istpf.u
+TOOLPACKPATH/exec/istpf.u
 #
 /bin/rm -r _.TOOLPACK
 #

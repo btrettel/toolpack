@@ -5,11 +5,10 @@
 # Further modified for use with Linux by Thomas Koenig, 22.10.93
 #
 
-FC = ./f77
-F2C = f2c
-CC = cc
-CFLAGS = -DHPUX -O6 -pipe
-FFLAGS = -O6 
+FC = gfortran
+CC = gcc
+CFLAGS = -w -fcommon
+FFLAGS = -w -std=legacy
 TOOLLIB = toolpack.a
 TOOLS =   exec/istal.u exec/istan.u exec/istdc.u exec/istds.u exec/istfd.u \
 	  exec/istls.u exec/istlx.u exec/istpl.u exec/istpo.u exec/istpt.u \
@@ -223,143 +222,143 @@ execdir:
 	fi
 
 exec/istal.u: $(ALOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(ALOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(ALOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istan.u: $(ANOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(ANOBJS) $(TOOLLIB) -o $@ -lf2c -lm 
+	$(CC) $(CFLAGS) $(ANOBJS) $(TOOLLIB) -o $@ -lgfortran -lm 
 
 exec/istdc.u: $(DCOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(DCOBJS) $(TOOLLIB) -o $@ -lf2c -lm 
+	$(CC) $(CFLAGS) $(DCOBJS) $(TOOLLIB) -o $@ -lgfortran -lm 
 
 exec/istds.u: $(DSOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(DSOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(DSOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istfd.u: $(FDOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(FDOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(FDOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istls.u: $(LSOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(LSOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(LSOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istlx.u: $(LXOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(LXOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(LXOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istpf.u: $(PFOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(PFOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(PFOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istpl.u: $(PLOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(PLOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(PLOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istpo.u: $(POOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(POOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(POOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istpt.u: $(PTOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(PTOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(PTOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istsa.u: $(SAOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(SAOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(SAOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istst.u: $(STOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(STOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(STOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istvc.u: $(VCOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(VCOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(VCOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istyf.u: $(YFOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(YFOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(YFOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istyp.u: $(YPOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(YPOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(YPOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 #-----------------------------------------------------------------------------
 
 doloop: $(DOLOOP)
 
 exec/istcd.u: $(CDOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(CDOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(CDOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istsb.u: $(SBOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(SBOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(SBOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istud.u: $(UDOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(UDOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(UDOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 #-----------------------------------------------------------------------------
 
 monolith: $(MONOLITH) 
 
 exec/istdt.u: $(DTOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(DTOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(DTOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istla.u: $(LAOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(LAOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(LAOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istlp.u: $(LPOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(LPOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(LPOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istly.u: $(LYOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(LYOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(LYOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istqd.u: $(QDOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(QDOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(QDOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istqp.u: $(QPOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(QPOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(QPOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istqt.u: $(QTOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(QTOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(QTOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 #-----------------------------------------------------------------------------
 
 namechange: $(NAMECHANGE) 
 
 exec/istcn.u: $(CNOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(CNOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(CNOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istcr.u: $(CROBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(CROBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(CROBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 #-----------------------------------------------------------------------------
 
 additional: $(ADDITIONAL) 
 
 exec/istgi.u: $(GIOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(GIOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(GIOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istin.u: $(INOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(INOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(INOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istpp.u: $(PPOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(PPOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(PPOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istun.u: $(UNOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(UNOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(UNOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istva.u: $(VAOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(VAOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(VAOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istvs.u: $(VSOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(VSOBJS) $(TOOLLIB) -o $@ -lf2c -lm 
+	$(CC) $(CFLAGS) $(VSOBJS) $(TOOLLIB) -o $@ -lgfortran -lm 
 
 exec/istvw.u: $(VWOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(VWOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(VWOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istfr.u: $(FROBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(FROBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(FROBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istfp.u: $(FPOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(FPOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(FPOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istjs.u: $(JSOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(JSOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(JSOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istme.u: $(MEOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(MEOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(MEOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istrf.u: $(RFOBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(RFOBJS) $(TOOLLIB) -o $@ -lf2c -lm
+	$(CC) $(CFLAGS) $(RFOBJS) $(TOOLLIB) -o $@ -lgfortran -lm
 
 exec/istp2.u: $(P2OBJS) $(TOOLLIB)
-	$(CC) $(CFLAGS) $(P2OBJS) $(TOOLLIB) -o $@ -lf2c -lm 
+	$(CC) $(CFLAGS) $(P2OBJS) $(TOOLLIB) -o $@ -lgfortran -lm 
 
 #-----------------------------------------------------------------------------
 

@@ -22,36 +22,36 @@
 #
 #  Check command line validity.
 if ( $#argv < 4 || ( $1 != "s" && $1 != "d" ) ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Invocation:
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 "dapt <s or d> decs_option_file Polish_option_file Fortran_source_file"
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 The first argument is s or d indicating that the transformed
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 program is to be single or double precision, respectively.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 For information about decs_option_file, see Users\' Guide.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 'Polish_option_file is created by using script "polx".'
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 'Note: "-" in place of either or both option files gives default options.'
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 Transformed code is sent to standard output and may be redirected to a file.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
+TOOLPACKPATH/util/echoerr ""
    exit
 endif
 #  "-" as decs_option_file gives default options.
 if ( $2 != - ) then
 #  Check that decs_option_file exists.
    if ( -e $2 == 0 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "'$2' does not exist. '-' as the second argument gives default decs options."
       exit
    endif
@@ -60,14 +60,14 @@ endif
 if ( $3 != - ) then
 #  Check that Polish_option_file exists.
    if ( -e $3 == 0 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "'$3' does not exist. '-' as the third argument gives default Polish options."
       exit
    endif
 endif
 #  Check that Fortran_source_file exists.
 if ( -e $4 == 0 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "'$4' does not exist."
    exit
 endif
@@ -77,7 +77,7 @@ endif
 if ( -e _.TOOLPACK == 0 ) then
    mkdir _.TOOLPACK
 else
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Toolpack-created directory '"_.TOOLPACK"' exists. \
 Remove with script '"discard"'.
    exit
@@ -91,25 +91,25 @@ set tkn = _.qttkn
 set cmt = _.qtcmt
 #  Create the inter-process file IST.CMD and append parameters for ISTQT.
 if ( $1 == "s" ) then
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 $src $tkn $cmt 'single'
 else
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 $src $tkn $cmt 'double'
 endif
 #
 #  Invoke ISTQT.
 #
-TOOLPACKPATH/toolpack1.2/exec/istqt.u
+TOOLPACKPATH/exec/istqt.u
 #
 #  If tool terminated with errors, advise user to obtain listing.  Exit.
 if ( `cat _.TOOLPACK/_.info` == -1 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 'Errors detected.  Invoke script "getlst" to obtain a listing showing'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 statement and token numbers.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
+TOOLPACKPATH/util/echoerr ""
    /bin/rm -r _.TOOLPACK
    exit
 endif
@@ -120,25 +120,25 @@ else
    set decsoptfile = `cat $2`
 endif
 if ( $3 == - ) then
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 $tkn $cmt \#1 "$decsoptfile" -
 else
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 $tkn $cmt \#1 "$decsoptfile" \#$3
 endif
 #
 #  Invoke ISTDT.
 #
-TOOLPACKPATH/toolpack1.2/exec/istdt.u
+TOOLPACKPATH/exec/istdt.u
 #
 #  If tool terminated with errors, advise user to obtain listing.
 if ( `cat _.TOOLPACK/_.info` == -1 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 'Errors detected.  Invoke script "getlst" to obtain a listing showing'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 statement and token numbers.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
+TOOLPACKPATH/util/echoerr ""
 endif
 #
 /bin/rm -r _.TOOLPACK

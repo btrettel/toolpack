@@ -13,70 +13,70 @@
 #
 #  Check command line validity.
 if ( $#argv < 3 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Invocation:
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 rundoc execute_command_line input_file output_file
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 execute_command_line is a Unix command line, written without blanks, for
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 the execution of a program instrumented with script '"inst"'.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 input_file is a user-written template of a report that will be written
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 as output_file.  input_file has the form of a document containing troff
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 requests.  In the places in the document where information derived from
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 instrumenting and executing the program is to be inserted, the user
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 writes a special request of the form '".al X"' where '"X"' indicates
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 the information to be inserted.  Following are the acceptable values
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 for X showing the nature of the information that will be inserted:
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 '_SE    A summary, by program unit, of segment execution counts'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 '_TO    A summary, by program unit, of segment execution counts as'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 '       fractions of the total'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 '_Z     A summary, by program unit, of segments not executed'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 '_L     A listing of the program showing segment execution counts'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 '_AS    A summary, by program unit, of assertion failures'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 '_DY    A summary, by program unit, of statement type execution counts'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "_IC    Blocks of comments included by the SED "switch" (see Users' Guide)"
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 A summary report of segment execution counts and assertion failure
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 counts will be placed in a file called '"_.XREPORT"' in the working
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 directory, regardless of what information is specified in input_file.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 Files '"_.ANSTATICSUM"' and '"_.ANANNOLIST"' from the execution of inst
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 must be present in the working directory and are retained.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
+TOOLPACKPATH/util/echoerr ""
    exit
 endif
 #  The output file is written to stdout.  The existence of files
 #  _.ANSTATICSUM and _.ANANNOLIST from an execution of script inst
 #  is assumed.  Check to be sure these files exist.
 if ( -e _.ANSTATICSUM == 0 || -e _.ANANNOLIST == 0 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 _.ANSTATICSUM and _.ANANNOLIST from execution of script inst
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 must be present in the working directory.
    exit
 endif
@@ -86,7 +86,7 @@ endif
 if ( -e _.TOOLPACK == 0 ) then
    mkdir _.TOOLPACK
 else
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Toolpack-created directory '"_.TOOLPACK"' exists. \
 Remove with script '"discard"'.
    exit
@@ -97,15 +97,15 @@ $1
 #  and file loading commands to input_file, and then expanding the macros.
 set repin = alin$$
 set scratch = scrch$$
-cat TOOLPACKPATH/toolpack1.2/util/Rundoc.Head $2 > _.TOOLPACK/$scratch
+cat TOOLPACKPATH/util/Rundoc.Head $2 > _.TOOLPACK/$scratch
 m4 _.TOOLPACK/$scratch > _.TOOLPACK/$repin
 #  Create the interprocess file IST.CMD and append parameters for ISTAL.
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 $repin \#$3
 #
 #  Invoke ISTAL.
 #
-TOOLPACKPATH/toolpack1.2/exec/istal.u
+TOOLPACKPATH/exec/istal.u
 #
 #  Move instrumented-run generated file to the PFS where it will be removed.
 mv _.ANRUNDATA _.TOOLPACK

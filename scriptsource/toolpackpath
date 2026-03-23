@@ -1,1 +1,1 @@
-s/TOOLPACKPATH/\/usr\/local/
+s/TOOLPACKPATH/\/path\/to\/toolpack\/repo/

@@ -19,27 +19,27 @@
 #
 #  Check command line validity.
 if ( $#argv < 2 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Invocation:
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 inst Fortran_source_file instrumented_Fortran_source
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 An instrumentation report is sent to standard output
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 and may be redirected to a file.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 Files '"_.ANSTATICSUM"' and '"_.ANANNOLIST"' are saved in the working
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 directory for later use by script rundoc.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
+TOOLPACKPATH/util/echoerr ""
    exit
 endif
 #  Check that Fortran_source_file exists.
 if ( -e $1 == 0 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "'$1' does not exist."
    exit
 endif
@@ -49,7 +49,7 @@ endif
 if ( -e _.TOOLPACK == 0 ) then
    mkdir _.TOOLPACK
 else
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Toolpack-created directory '"_.TOOLPACK"' exists. \
 Remove with script '"discard"'.
    exit
@@ -62,21 +62,21 @@ set tkn = _.lxtkn
 #  Lexer comment file name.
 set cmt = _.lxcmt
 #  Create the interprocess file IST.CMD and append parameters for ISTLX.
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 $src - $tkn $cmt
 #
 #  Invoke ISTLX.
 #
-TOOLPACKPATH/toolpack1.2/exec/istlx.u
+TOOLPACKPATH/exec/istlx.u
 #
 #  If lexer errors are reported, advise user to obtain listing and exit.
 if ( `cat _.TOOLPACK/_.info` == -1 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 'Program has lexical scanning errors.  Invoke script "getlst"'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 to obtain a listing showing statement and token numbers.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
+TOOLPACKPATH/util/echoerr ""
    /bin/rm -r _.TOOLPACK
    exit
 endif
@@ -93,24 +93,24 @@ set ancmt = an.acm$$
 #  information will be created by ISTAL later).
 set pitch = an.dis$$
 #  Create the interprocess file IST.CMD and append parameters for ISTAN.
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 $tkn $cmt \#$2 $statsum $antkn $ancmt $pitch \
 "rund='_.ANRUNDATA' asse trac='Trace_Requests','Trace_Output' list='_.XREPORT'"
 #
 #  Invoke ISTAN.
 #
-TOOLPACKPATH/toolpack1.2/exec/istan.u
+TOOLPACKPATH/exec/istan.u
 #
 #  Create the annotated listing file by unscanning the annotated token
 #  and comment streams.
 set anlst = \#_.ANANNOLIST
 #  Create the interprocess file IST.CMD and append parameters for ISTPL.
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 $antkn $ancmt $anlst -
 #
 #  Invoke ISTPL.
 #
-TOOLPACKPATH/toolpack1.2/exec/istpl.u
+TOOLPACKPATH/exec/istpl.u
 #
 #  Create an output file for ISTAL.
 set repout = alout$$
@@ -118,12 +118,12 @@ set repout = alout$$
 #  (.../instREP is an input document for ISTAL written to report the
 #  desired information.  The output will be nroff'ed to produce the
 #  static summary report and the annotated listing.)
-TOOLPACKPATH/toolpack1.2/util/mkipf \
-\#TOOLPACKPATH/toolpack1.2/util/instREP $repout
+TOOLPACKPATH/util/mkipf \
+\#TOOLPACKPATH/util/instREP $repout
 #
 #  Invoke ISTAL.
 #
-TOOLPACKPATH/toolpack1.2/exec/istal.u
+TOOLPACKPATH/exec/istal.u
 nroff _.TOOLPACK/$repout
 #
 /bin/rm -r _.TOOLPACK

@@ -6,9 +6,7 @@
  
 #include <sys/types.h>
 #include <sys/time.h>
-#ifdef sgi
 #include <time.h>
-#endif
  
 #include <sys/stat.h>
  

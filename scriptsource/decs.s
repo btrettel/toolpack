@@ -17,31 +17,31 @@
 #
 #  Check command line validity.
 if ( $#argv < 3 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Invocation:
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 decs decs_option_file Polish_option_file Fortran_source_file
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 For information about decs_option_file, see Users\' Guide.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 'Polish_option_file is created by using script "polx".'
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 'Note: "-" in place of either or both option files gives default options.'
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 Transformed code is sent to standard output and may be redirected to a file.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
+TOOLPACKPATH/util/echoerr ""
    exit
 endif
 #  "-" as decs_option_file gives default options.
 if ( $1 != - ) then
 #  Check that decs_option_file exists.
    if ( -e $1 == 0 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "'$1' does not exist. '-' as the first argument gives default decs options."
       exit
    endif
@@ -50,14 +50,14 @@ endif
 if ( $2 != - ) then
 #  Check that Polish_option_file exists.
    if ( -e $2 == 0 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "'$2' does not exist. '-' as the second argument gives default Polish options."
       exit
    endif
 endif
 #  Check that Fortran_source_file exists.
 if ( -e $3 == 0 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 "'$3' does not exist."
    exit
 endif
@@ -67,7 +67,7 @@ endif
 if ( -e _.TOOLPACK == 0 ) then
    mkdir _.TOOLPACK
 else
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 Toolpack-created directory '"_.TOOLPACK"' exists. \
 Remove with script '"discard"'.
    exit
@@ -82,25 +82,25 @@ else
    set decsoptfile = `cat $1`
 endif
 if ( $2 == - ) then
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 $src \#1 "$decsoptfile" -
 else
-TOOLPACKPATH/toolpack1.2/util/mkipf \
+TOOLPACKPATH/util/mkipf \
 $src \#1 "$decsoptfile" \#$2
 endif
 #
 #  Invoke ISTQD.
 #
-TOOLPACKPATH/toolpack1.2/exec/istqd.u
+TOOLPACKPATH/exec/istqd.u
 #
 #  If tool terminated with errors, advise user to obtain listing.
 if ( `cat _.TOOLPACK/_.info` == -1 ) then
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr ""
+TOOLPACKPATH/util/echoerr \
 'Errors detected.  Invoke script "getlst" to obtain a listing showing'
-TOOLPACKPATH/toolpack1.2/util/echoerr \
+TOOLPACKPATH/util/echoerr \
 statement and token numbers.
-TOOLPACKPATH/toolpack1.2/util/echoerr ""
+TOOLPACKPATH/util/echoerr ""
 endif
 #
 /bin/rm -r _.TOOLPACK
