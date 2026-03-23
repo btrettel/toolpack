@@ -1,0 +1,9 @@
+define(_CALL,callgraph=_.ypsymb)
+define(_CO,common usage=_.ypsymb)
+define(_F,fullxreference=_.ypsymb)
+define(_W,warnings=[$abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ])
+define(_SY,symbols=[$abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ])
+define(_X,xreference=_.ypsymb)
+.al folding = no
+.al tableload=_.ypsymb
+.al summary file = #_.ANSTATICSUM

@@ -1,0 +1,11 @@
+.pl 48
+.al summary file = #_.ANSTATICSUM
+.al annotated file = #_.ANANNOLIST
+.ce
+Listing Annotated with Segment and Assertion Identification
+.sp 3
+.al listing=no
+.bp
+.ce
+Static Count of Program Constructs by Program Unit
+.al static=[$abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ]

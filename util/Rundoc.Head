@@ -1,0 +1,10 @@
+define(_AS,assertions=[abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ])
+define(_DY,dynamic=[abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ])
+define(_L,listing)
+define(_SE,segments=[abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ])
+define(_TO,totals=[abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ])
+define(_Z,zero-segments=[abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ])
+define(_IC,listing=list)
+.al summary file = #_.ANSTATICSUM
+.al annotated file = #_.ANANNOLIST
+.al run time file = #_.ANRUNDATA

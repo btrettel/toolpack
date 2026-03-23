@@ -1,0 +1,10 @@
+#! /bin/csh
+cd scriptsource
+while($#argv)
+	set name = $1
+	echo $name
+ 	sed -f toolpackpath $1.s > ../tool_scripts/$1
+ 	chmod +x ../tool_scripts/$1
+	shift
+end
+#

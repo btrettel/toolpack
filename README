@@ -1,0 +1,35 @@
+JCK 2-17-87
+
+	This tape contain the Unix 4.2bsd Toolpack 1 Release 2.
+
+	You a strongly reccomended to read README.X before procceeding
+with the make.
+
+	To create toolpack:
+
+	1] Edit scriptsource/toolpackpath and give it the correct
+	   path location.
+
+	2] Type make and watch it go (it takes quite a while).
+
+	3] Place the directory tool_scripts in your path.
+
+	The scripts in tool_scripts control certain toolpack tools,
+type: scripts to get an explanation of the scripts.
+
+Additional tools have been included for your use. These are istgi,
+istin, istpp, istun, istva, istvs, istvw, istfr, istfp, istjs, istrf,
+and istp2. Do with them as you will.
+
+JCK 2-17-87
+
+Hacked for Linux, based on the HP-UX port by Roman Augustyn, by Thomas
+Koenig.
+
+Type 'make install' and settle for a cup of coffee.
+
+You'll need a tcsh or similar as /bin/csh, and the version of f2c which
+was included in libf2c 0.8.
+
+As is, toolpack installs into /usr/local/toolpack1.2; the scripts, which
+you want to call, reside in /usr/local/toolpack1.2/tool_scripts.
