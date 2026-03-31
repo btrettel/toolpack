@@ -61,19 +61,19 @@
                 CALL DS(OPTSTR,IODTMP,ZTKPTI(0,IODOUT,DESCI),NERROR,
      +                  NWARN)
                 IF (NERROR+NWARN.EQ.0) THEN
-                    CALL ZMESS('[ISTQD Normal Termination].',1)
+                    CALL ZMESS('[ISTQD Normal Termination].',2)
                     STATUS=-2
                 ELSE IF (NERROR.EQ.0) THEN
-                    CALL ZCHOUT('[ISTQD Terminated, .',1)
-                    CALL ZPTINT(NWARN,1,1)
-                    CALL ZCHOUT(' war'//'ning.',1)
+                    CALL ZCHOUT('[ISTQD Terminated, .',2)
+                    CALL ZPTINT(NWARN,1,2)
+                    CALL ZCHOUT(' war'//'ning.',2)
                     IF (NWARN.GT.1) CALL PUTCH(115,1)
                     CALL ZMESS('].',1)
                     STATUS=-1002
                 ELSE
-                    CALL ZCHOUT('[ISTQD Terminated, .',1)
-                    CALL ZPTINT(NERROR,1,1)
-                    CALL ZCHOUT(' er'//'ror.',1)
+                    CALL ZCHOUT('[ISTQD Terminated, .',2)
+                    CALL ZPTINT(NERROR,1,2)
+                    CALL ZCHOUT(' er'//'ror.',2)
                     IF (NERROR.GT.1) CALL PUTCH(115,1)
                     CALL ZMESS('].',1)
                     STATUS=-1
