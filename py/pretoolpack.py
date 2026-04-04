@@ -1,0 +1,153 @@
+#!/usr/bin/env -S python3 -Werror
+# -*- coding: utf-8 -*-
+
+# Run tests with `python3 -m unittest pretoolpack.py`.
+
+#import unittest
+from enum import Enum
+
+# TODO: Check that file is in fixed format
+# TODO: `<` to `.lt.`, etc.
+# TODO: Change inline comments to be on an adjacent line (configurable if before or after?)
+
+class line_status(Enum):
+    SAME    = 0
+    CHANGED = 1
+    CHECK   = 2
+
+def is_line_a_comment(line):
+    if (line[0] == "C") or (line[0] == "*"):
+        return True
+    else:
+        return False
+
+def replace_implicit_none(line):
+    if line.strip() == "IMPLICIT NONE":
+        return "IMPLICIT LOGICAL (A-Z)"
+    else:
+        return line
+
+def replace_double_quotes(line):
+    if '"' in line:
+        if (line.count('"') % 2 == 0):
+            # Only replace if likely both open and close double quotes are present.
+            # I'd want to inspect what's happening otherwise.
+            line = line.replace('"', "'")
+            rc_line = line_status.CHANGED
+        else:
+            rc_line = line_status.CHECK
+    else:
+        rc_line = line_status.SAME
+    
+    return line, rc_line
+
+def main():
+    import argparse
+    import tempfile
+    
+    parser = argparse.ArgumentParser(description="standardizes FORTRAN 77 source code to improve compatibility with Toolpack")
+    parser.add_argument("file", help="file to process")
+    args = parser.parse_args()
+    
+    # `newline='\n'`: Force Unix line endings even on Windows as Toolpack won't work with anything else.
+    with tempfile.NamedTemporaryFile(mode="r+", newline='\n') as temp_file:
+        with open(args.file, "r") as input_file:
+            line_no = 0
+            write_file_out = True
+            for line in input_file:
+                line_no += 1
+                
+                line = line.rstrip()
+                
+                original_line = line
+                
+                # If line starts with a tab, replace that with 6 spaces.
+                if line.startswith('\t'):
+                    line = "      "+line[1:]
+                
+                # Convert `!` comments to `C`
+                if line[0] == "!":
+                    line[0] = "C"
+                
+                # Capitalize all code, leave comments alone
+                if not is_line_a_comment(line):
+                    line = line.upper()
+                    rc_line = line_status.CHANGED
+                else:
+                    # Check that this is actually fixed format.
+                    
+                    if not line.startswith(" "):
+                        print("Not fixed format? Non-comment line doesn't start with a space:")
+                        print("{}:{} {}\n".format(args.file, line_no, original_line))
+                        write_file_out = False
+                    
+                    if len(line) >= 6:
+                        statement_number_string = line[0:5].strip()
+                        if len(statement_number_string) > 0:
+                            if not statement_number_string.isdigit():
+                                print("Not fixed format? Statement number is strange:")
+                                print("{}:{} {}\n".format(args.file, line_no, original_line))
+                                write_file_out = False
+                        
+                        if len(line) > 72:
+                            print("Line longer than 72 characters:")
+                            print("{}:{} {}\n".format(args.file, line_no, original_line))
+                            write_file_out = False
+                        
+                        if line[5] == "0":
+                            print("Not fixed format? Continuation character can not be 0:")
+                            print("{}:{} {}\n".format(args.file, line_no, original_line))
+                            write_file_out = False
+                    elif len(line.strip()) > 0:
+                        print("Not fixed format? Line is short and not empty:")
+                        print("{}:{} {}\n".format(args.file, line_no, original_line))
+                        write_file_out = False
+                
+                # Replace non-F77 `IMPLICIT NONE` with `IMPLICIT LOGICAL (A-Z)`
+                line = replace_implicit_none(line)
+                
+                # Convert `"`  to `'` as `"` is not part of the FORTRAN 77 character set.
+                # This could be buggy, so I check that an even number are replaced in an attempt to limit this to lines with opening and closing quotes.
+                line, rc_line = replace_double_quotes(line)
+                if rc_line == line_status.CHECK:
+                    print("Odd number of double quotes, did not convert to single quotes:")
+                    print("{}:{} {}\n".format(args.file, line_no, original_line))
+                    write_file_out = False
+                
+                line_no_spaces = line.replace(" ", "")
+                
+                # TODO: Handle `INCLUDE`.
+                # For now just quit if this is encountered.
+                if line_no_spaces.startswith("INCLUDE'") and (line_no_spaces.count("'") == 2):
+                    print("INCLUDE is not handled at the moment:")
+                    print("{}:{} {}\n".format(args.file, line_no, original_line))
+                    write_file_out = False
+                
+                # TODO: Handle `DO ... END DO` type loops.
+                # For now just quit if this is encountered.
+                if line_no_spaces == "ENDDO":
+                    print("DO ... END DO type loops are not handled at the moment:")
+                    print("{}:{} {}\n".format(args.file, line_no, original_line))
+                    write_file_out = False
+                
+                #print(line)
+                temp_file.write(line+"\n")
+        
+        if not write_file_out:
+            print("Stopping due to errors. {} is unmodified.".format(args.file))
+            exit(1)
+        
+        temp_file.seek(0)
+        # `newline='\n'`: Force Unix line endings even on Windows as Toolpack won't work with anything else.
+        with open(args.file, "w", newline='\n') as output_file:
+            for line in temp_file:
+                #print(line.rstrip())
+                output_file.write(line)
+        
+        print("Overwrote {}.".format(args.file))
+
+if __name__ == "__main__":
+    main()
+
+#class Tests(unittest.TestCase):
+    # <https://docs.python.org/3/library/unittest.html>

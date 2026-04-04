@@ -1,0 +1,1 @@
+- For pol, setting `SPAFT(TWRITE)` to `0 -2 -2` doesn't have zero spacing after `WRITE`.
