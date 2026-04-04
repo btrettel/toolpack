@@ -3,12 +3,11 @@
 
 # Run tests with `python3 -m unittest pretoolpack.py`.
 
-#import unittest
+import unittest
 from enum import Enum
 
-# TODO: Check that file is in fixed format
 # TODO: `<` to `.lt.`, etc.
-# TODO: Change inline comments to be on an adjacent line (configurable if before or after?)
+# TODO: Make this handle spaces in the variable names, etc.
 
 class line_status(Enum):
     SAME    = 0
@@ -21,13 +20,13 @@ def is_line_a_comment(line):
     else:
         return False
 
-def replace_implicit_none(line):
+def convert_implicit_none(line):
     if line.strip() == "IMPLICIT NONE":
         return "IMPLICIT LOGICAL (A-Z)"
     else:
         return line
 
-def replace_double_quotes(line):
+def convert_double_quotes(line):
     if '"' in line:
         if (line.count('"') % 2 == 0):
             # Only replace if likely both open and close double quotes are present.
@@ -36,6 +35,40 @@ def replace_double_quotes(line):
             rc_line = line_status.CHANGED
         else:
             rc_line = line_status.CHECK
+    else:
+        rc_line = line_status.SAME
+    
+    return line, rc_line
+
+def convert_star_types(line):
+    if line.lstrip().startswith("REAL*8"):
+        line = "DOUBLE PRECISION"+line[6:]
+        rc_line = line_status.CHANGED
+    elif line.lstrip().startswith("REAL*4"):
+        line = "REAL"+line[6:]
+        rc_line = line_status.CHANGED
+    elif line.lstrip().startswith("INTEGER*4"):
+        line = "INTEGER"+line[9:]
+        rc_line = line_status.CHANGED
+    elif line.lstrip().startswith("REAL*") or line.startswith("INTEGER*"):
+        rc_line = line_status.CHECK
+    else:
+        rc_line = line_status.SAME
+    
+    return line, rc_line
+
+def convert_implicit_star_types(line):
+    if line.lstrip().startswith("IMPLICIT REAL*8"):
+        line = "IMPLICIT DOUBLE PRECISION"+line[15:]
+        rc_line = line_status.CHANGED
+    elif line.lstrip().startswith("IMPLICIT REAL*4"):
+        line = "IMPLICIT REAL"+line[15:]
+        rc_line = line_status.CHANGED
+    elif line.lstrip().startswith("IMPLICIT INTEGER*4"):
+        line = "IMPLICIT INTEGER"+line[18:]
+        rc_line = line_status.CHANGED
+    elif line.lstrip().startswith("IMPLICIT REAL*") or line.startswith("IMPLICIT INTEGER*"):
+        rc_line = line_status.CHECK
     else:
         rc_line = line_status.SAME
     
@@ -104,31 +137,49 @@ def main():
                         write_file_out = False
                 
                 # Replace non-F77 `IMPLICIT NONE` with `IMPLICIT LOGICAL (A-Z)`
-                line = replace_implicit_none(line)
+                line = convert_implicit_none(line)
                 
                 # Convert `"`  to `'` as `"` is not part of the FORTRAN 77 character set.
                 # This could be buggy, so I check that an even number are replaced in an attempt to limit this to lines with opening and closing quotes.
-                line, rc_line = replace_double_quotes(line)
+                line, rc_line = convert_double_quotes(line)
                 if rc_line == line_status.CHECK:
                     print("Odd number of double quotes, did not convert to single quotes:")
                     print("{}:{} {}\n".format(args.file, line_no, original_line))
                     write_file_out = False
                 
-                line_no_spaces = line.replace(" ", "")
+                # Convert `REAL*8` to `DOUBLE PRECISION`, etc.
+                line, rc_line = convert_star_types(line)
+                if rc_line == line_status.CHECK:
+                    print("TYPE*N detected in declaration which does not map to standard types:")
+                    print("{}:{} {}\n".format(args.file, line_no, original_line))
+                    write_file_out = False
+                    
+                line, rc_line = convert_implicit_star_types(line)
+                if rc_line == line_status.CHECK:
+                    print("TYPE*N detected in IMPLICIT statement which does not map to standard types:")
+                    print("{}:{} {}\n".format(args.file, line_no, original_line))
+                    write_file_out = False
                 
                 # TODO: Handle `INCLUDE`.
                 # For now just quit if this is encountered.
-                if line_no_spaces.startswith("INCLUDE'") and (line_no_spaces.count("'") == 2):
-                    print("INCLUDE is not handled at the moment:")
+                if line.lstrip().startswith("INCLUDE'") and (line_no_spaces.count("'") == 2):
+                    print("WARNING: INCLUDE is not handled at the moment:")
                     print("{}:{} {}\n".format(args.file, line_no, original_line))
-                    write_file_out = False
+                    #write_file_out = False
                 
                 # TODO: Handle `DO ... END DO` type loops.
                 # For now just quit if this is encountered.
-                if line_no_spaces == "ENDDO":
-                    print("DO ... END DO type loops are not handled at the moment:")
+                if line.lstrip() == "ENDDO":
+                    print("WARNING: DO ... END DO type loops are not handled at the moment:")
                     print("{}:{} {}\n".format(args.file, line_no, original_line))
-                    write_file_out = False
+                    #write_file_out = False
+                
+                # TODO: Handle inline comments with `!`
+                # TODO: Change inline comments to be on an adjacent line (configurable if before or after?)
+                if "!" in line:
+                    print("WARNING: Inline comments using ! are not handled at the moment:")
+                    print("{}:{} {}\n".format(args.file, line_no, original_line))
+                    #write_file_out = False
                 
                 #print(line)
                 temp_file.write(line+"\n")
@@ -149,5 +200,47 @@ def main():
 if __name__ == "__main__":
     main()
 
-#class Tests(unittest.TestCase):
+class Tests(unittest.TestCase):
     # <https://docs.python.org/3/library/unittest.html>
+    
+    def test_convert_star_types(self):
+        line, rc_line = convert_star_types("REAL*8 X")
+        self.assertEqual(line, "DOUBLE PRECISION X")
+        self.assertEqual(rc_line, line_status.CHANGED)
+        
+        line, rc_line = convert_star_types("REAL*4 X")
+        self.assertEqual(line, "REAL X")
+        self.assertEqual(rc_line, line_status.CHANGED)
+        
+        line, rc_line = convert_star_types("INTEGER*4 I")
+        self.assertEqual(line, "INTEGER I")
+        self.assertEqual(rc_line, line_status.CHANGED)
+        
+        line, rc_line = convert_star_types("REAL X")
+        self.assertEqual(line, "REAL X")
+        self.assertEqual(rc_line, line_status.SAME)
+        
+        line, rc_line = convert_star_types("REAL*16 X")
+        self.assertEqual(line, "REAL*16 X")
+        self.assertEqual(rc_line, line_status.CHECK)
+    
+    def test_convert_implicit_star_types(self):
+        line, rc_line = convert_implicit_star_types("IMPLICIT REAL*8 (A-Z)")
+        self.assertEqual(line, "IMPLICIT DOUBLE PRECISION (A-Z)")
+        self.assertEqual(rc_line, line_status.CHANGED)
+        
+        line, rc_line = convert_implicit_star_types("IMPLICIT REAL*4 (A-Z)")
+        self.assertEqual(line, "IMPLICIT REAL (A-Z)")
+        self.assertEqual(rc_line, line_status.CHANGED)
+        
+        line, rc_line = convert_implicit_star_types("IMPLICIT INTEGER*4 (A-Z)")
+        self.assertEqual(line, "IMPLICIT INTEGER (A-Z)")
+        self.assertEqual(rc_line, line_status.CHANGED)
+        
+        line, rc_line = convert_implicit_star_types("IMPLICIT REAL (A-Z)")
+        self.assertEqual(line, "IMPLICIT REAL (A-Z)")
+        self.assertEqual(rc_line, line_status.SAME)
+        
+        line, rc_line = convert_implicit_star_types("IMPLICIT REAL*16 (A-Z)")
+        self.assertEqual(line, "IMPLICIT REAL*16 (A-Z)")
+        self.assertEqual(rc_line, line_status.CHECK)
