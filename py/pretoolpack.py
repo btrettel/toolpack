@@ -16,7 +16,7 @@ class line_status(Enum):
     CHECK   = 2
 
 def is_line_a_comment(line):
-    if (line[0] == "C") or (line[0] == "*"):
+    if (line[0] == "C") or (line[0] == "c") or (line[0] == "*"):
         return True
     else:
         return False
@@ -113,9 +113,11 @@ def main():
                         if line.startswith('\t'):
                             line = "      "+line[1:]
                         
-                        # Convert `!` comments to `C`
+                        # Convert `!` comments to `C` and capitalize command character otherwise.
                         if line[0] == "!":
                             line = "C" + line[1:]
+                        else:
+                            line = line[0].upper() + line[1:]
                         
                         # Capitalize all code, leave comments alone
                         if not is_line_a_comment(line):
@@ -150,51 +152,44 @@ def main():
                                 print("Not fixed format? Line is short and not empty:")
                                 print("{}:{} {}\n".format(current_file, line_no, original_line))
                                 write_file_out = False
-                        
-                        # Replace non-F77 `IMPLICIT NONE` with `IMPLICIT LOGICAL (A-Z)`
-                        line = convert_implicit_none(line)
-                        
-                        # Convert `"`  to `'` as `"` is not part of the FORTRAN 77 character set.
-                        # This could be buggy, so I check that an even number are replaced in an attempt to limit this to lines with opening and closing quotes.
-                        line, rc_line = convert_double_quotes(line)
-                        if rc_line == line_status.CHECK:
-                            print("Odd number of double quotes, did not convert to single quotes:")
-                            print("{}:{} {}\n".format(current_file, line_no, original_line))
-                            write_file_out = False
-                        
-                        # Convert `REAL*8` to `DOUBLE PRECISION`, etc.
-                        line, rc_line = convert_star_types(line)
-                        if rc_line == line_status.CHECK:
-                            print("WARNING: TYPE*N detected in declaration which does not map to standard types:")
-                            print("{}:{} {}\n".format(current_file, line_no, original_line))
-                            #write_file_out = False
+                                                    
+                            # Replace non-F77 `IMPLICIT NONE` with `IMPLICIT LOGICAL (A-Z)`
+                            line = convert_implicit_none(line)
                             
-                        line, rc_line = convert_implicit_star_types(line)
-                        if rc_line == line_status.CHECK:
-                            print("WARNING: TYPE*N detected in IMPLICIT statement which does not map to standard types:")
-                            print("{}:{} {}\n".format(current_file, line_no, original_line))
-                            #write_file_out = False
-                        
-                        # TODO: Handle `INCLUDE`.
-                        # For now just quit if this is encountered.
-                        if line.lstrip().startswith("INCLUDE'") and (line_no_spaces.count("'") == 2):
-                            print("WARNING: INCLUDE is not handled at the moment:")
-                            print("{}:{} {}\n".format(current_file, line_no, original_line))
-                            #write_file_out = False
-                        
-                        # TODO: Handle `DO ... END DO` type loops.
-                        # For now just quit if this is encountered.
-                        if line.lstrip() == "ENDDO":
-                            print("WARNING: DO ... END DO type loops are not handled at the moment:")
-                            print("{}:{} {}\n".format(current_file, line_no, original_line))
-                            #write_file_out = False
-                        
-                        # TODO: Handle inline comments with `!`
-                        # TODO: Change inline comments to be on an adjacent line (configurable if before or after?)
-                        if "!" in line:
-                            print("WARNING: Inline comments using ! are not handled at the moment:")
-                            print("{}:{} {}\n".format(current_file, line_no, original_line))
-                            #write_file_out = False
+                            # Convert `"`  to `'` as `"` is not part of the FORTRAN 77 character set.
+                            # This could be buggy, so I check that an even number are replaced in an attempt to limit this to lines with opening and closing quotes.
+                            line, rc_line = convert_double_quotes(line)
+                            if rc_line == line_status.CHECK:
+                                print("Odd number of double quotes, did not convert to single quotes:")
+                                print("{}:{} {}\n".format(current_file, line_no, original_line))
+                                write_file_out = False
+                            
+                            # Convert `REAL*8` to `DOUBLE PRECISION`, etc.
+                            line, rc_line = convert_star_types(line)
+                            if rc_line == line_status.CHECK:
+                                print("WARNING: TYPE*N detected in declaration which does not map to standard types:")
+                                print("{}:{} {}\n".format(current_file, line_no, original_line))
+                                #write_file_out = False
+                                
+                            line, rc_line = convert_implicit_star_types(line)
+                            if rc_line == line_status.CHECK:
+                                print("WARNING: TYPE*N detected in IMPLICIT statement which does not map to standard types:")
+                                print("{}:{} {}\n".format(current_file, line_no, original_line))
+                                #write_file_out = False
+                            
+                            # TODO: Handle `INCLUDE`.
+                            # For now just quit if this is encountered.
+                            if line.lstrip().startswith("INCLUDE'") and (line_no_spaces.count("'") == 2):
+                                print("WARNING: INCLUDE is not handled at the moment:")
+                                print("{}:{} {}\n".format(current_file, line_no, original_line))
+                                #write_file_out = False
+                            
+                            # TODO: Handle `DO ... END DO` type loops.
+                            # For now just quit if this is encountered.
+                            if line.lstrip() == "ENDDO":
+                                print("WARNING: DO ... END DO type loops are not handled at the moment:")
+                                print("{}:{} {}\n".format(current_file, line_no, original_line))
+                                #write_file_out = False
                     
                     #print(line)
                     temp_file.write(line+"\n")
