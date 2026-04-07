@@ -1437,8 +1437,8 @@ C
       SUBROUTINE XINFO
  
       INTEGER I, LENP, PU, NSYMS, SDTYPE
-      INTEGER PUNAME(34), EXNAME(34), SYMIDX(5003),
-     +        SYMBOL(8,5003)
+      INTEGER PUNAME(34), EXNAME(34), SYMIDX(15013),
+     +        SYMBOL(8,15013)
       INTEGER LENGTH, ZIAND
       LOGICAL BDFLAG, INTFLG
 C---------------------------------------------------------

@@ -12,9 +12,9 @@ C---------------------------------------------------------
 C    TOOLPACK/1    Release: 2.5
 C---------------------------------------------------------
         COMMON/DSSYMS/NSYMS,SYMIDX,STYPE,SDTYPE,SCHLEN,SBITS
-        INTEGER NSYMS,SYMIDX(5003),STYPE(5003),
-     +          SDTYPE(5003),SCHLEN(5003),
-     +          SBITS(5003)
+        INTEGER NSYMS,SYMIDX(15013),STYPE(15013),
+     +          SDTYPE(15013),SCHLEN(15013),
+     +          SBITS(15013)
  
         SAVE /DSSYMS/
 C---------------------------------------------------------
@@ -1089,9 +1089,9 @@ C---------------------------------------------------------
 C    TOOLPACK/1    Release: 2.5
 C---------------------------------------------------------
         COMMON/DSSYMS/NSYMS,SYMIDX,STYPE,SDTYPE,SCHLEN,SBITS
-        INTEGER NSYMS,SYMIDX(5003),STYPE(5003),
-     +          SDTYPE(5003),SCHLEN(5003),
-     +          SBITS(5003)
+        INTEGER NSYMS,SYMIDX(15013),STYPE(15013),
+     +          SDTYPE(15013),SCHLEN(15013),
+     +          SBITS(15013)
  
         SAVE /DSSYMS/
  
@@ -1138,9 +1138,9 @@ C---------------------------------------------------------
 C    TOOLPACK/1    Release: 2.5
 C---------------------------------------------------------
         COMMON/DSSYMS/NSYMS,SYMIDX,STYPE,SDTYPE,SCHLEN,SBITS
-        INTEGER NSYMS,SYMIDX(5003),STYPE(5003),
-     +          SDTYPE(5003),SCHLEN(5003),
-     +          SBITS(5003)
+        INTEGER NSYMS,SYMIDX(15013),STYPE(15013),
+     +          SDTYPE(15013),SCHLEN(15013),
+     +          SBITS(15013)
  
         SAVE /DSSYMS/
 C---------------------------------------------------------
@@ -1308,9 +1308,9 @@ C---------------------------------------------------------
 C    TOOLPACK/1    Release: 2.5
 C---------------------------------------------------------
         COMMON/DSSYMS/NSYMS,SYMIDX,STYPE,SDTYPE,SCHLEN,SBITS
-        INTEGER NSYMS,SYMIDX(5003),STYPE(5003),
-     +          SDTYPE(5003),SCHLEN(5003),
-     +          SBITS(5003)
+        INTEGER NSYMS,SYMIDX(15013),STYPE(15013),
+     +          SDTYPE(15013),SCHLEN(15013),
+     +          SBITS(15013)
  
         SAVE /DSSYMS/
 C---------------------------------------------------------
@@ -1600,9 +1600,9 @@ C---------------------------------------------------------
 C    TOOLPACK/1    Release: 2.5
 C---------------------------------------------------------
         COMMON/DSSYMS/NSYMS,SYMIDX,STYPE,SDTYPE,SCHLEN,SBITS
-        INTEGER NSYMS,SYMIDX(5003),STYPE(5003),
-     +          SDTYPE(5003),SCHLEN(5003),
-     +          SBITS(5003)
+        INTEGER NSYMS,SYMIDX(15013),STYPE(15013),
+     +          SDTYPE(15013),SCHLEN(15013),
+     +          SBITS(15013)
  
         SAVE /DSSYMS/
 C---------------------------------------------------------
@@ -1696,9 +1696,9 @@ C---------------------------------------------------------
 C    TOOLPACK/1    Release: 2.5
 C---------------------------------------------------------
         COMMON/DSSYMS/NSYMS,SYMIDX,STYPE,SDTYPE,SCHLEN,SBITS
-        INTEGER NSYMS,SYMIDX(5003),STYPE(5003),
-     +          SDTYPE(5003),SCHLEN(5003),
-     +          SBITS(5003)
+        INTEGER NSYMS,SYMIDX(15013),STYPE(15013),
+     +          SDTYPE(15013),SCHLEN(15013),
+     +          SBITS(15013)
  
         SAVE /DSSYMS/
  
@@ -1730,9 +1730,9 @@ C---------------------------------------------------------
 C    TOOLPACK/1    Release: 2.5
 C---------------------------------------------------------
         COMMON/DSSYMS/NSYMS,SYMIDX,STYPE,SDTYPE,SCHLEN,SBITS
-        INTEGER NSYMS,SYMIDX(5003),STYPE(5003),
-     +          SDTYPE(5003),SCHLEN(5003),
-     +          SBITS(5003)
+        INTEGER NSYMS,SYMIDX(15013),STYPE(15013),
+     +          SDTYPE(15013),SCHLEN(15013),
+     +          SBITS(15013)
  
         SAVE /DSSYMS/
 C---------------------------------------------------------
@@ -1815,9 +1815,9 @@ C---------------------------------------------------------
 C    TOOLPACK/1    Release: 2.5
 C---------------------------------------------------------
         COMMON/DSSYMS/NSYMS,SYMIDX,STYPE,SDTYPE,SCHLEN,SBITS
-        INTEGER NSYMS,SYMIDX(5003),STYPE(5003),
-     +          SDTYPE(5003),SCHLEN(5003),
-     +          SBITS(5003)
+        INTEGER NSYMS,SYMIDX(15013),STYPE(15013),
+     +          SDTYPE(15013),SCHLEN(15013),
+     +          SBITS(15013)
  
         SAVE /DSSYMS/
 C---------------------------------------------------------
@@ -2170,9 +2170,9 @@ C---------------------------------------------------------
 C    TOOLPACK/1    Release: 2.5
 C---------------------------------------------------------
         COMMON/DSSYMS/NSYMS,SYMIDX,STYPE,SDTYPE,SCHLEN,SBITS
-        INTEGER NSYMS,SYMIDX(5003),STYPE(5003),
-     +          SDTYPE(5003),SCHLEN(5003),
-     +          SBITS(5003)
+        INTEGER NSYMS,SYMIDX(15013),STYPE(15013),
+     +          SDTYPE(15013),SCHLEN(15013),
+     +          SBITS(15013)
  
         SAVE /DSSYMS/
 C---------------------------------------------------------
@@ -2424,9 +2424,9 @@ C---------------------------------------------------------
 C    TOOLPACK/1    Release: 2.5
 C---------------------------------------------------------
         COMMON/DSSYMS/NSYMS,SYMIDX,STYPE,SDTYPE,SCHLEN,SBITS
-        INTEGER NSYMS,SYMIDX(5003),STYPE(5003),
-     +          SDTYPE(5003),SCHLEN(5003),
-     +          SBITS(5003)
+        INTEGER NSYMS,SYMIDX(15013),STYPE(15013),
+     +          SDTYPE(15013),SCHLEN(15013),
+     +          SBITS(15013)
  
         SAVE /DSSYMS/
 C---------------------------------------------------------

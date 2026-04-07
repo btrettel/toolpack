@@ -811,7 +811,7 @@ C    TOOLPACK/1    Release: 3.1
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
@@ -911,7 +911,7 @@ C    TOOLPACK/1    Release: 3.1
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
@@ -922,7 +922,7 @@ C---------------------------------------------------------
         COMMON/YCONTX/PUNAMP,STMTNO
         INTEGER PUNAMP,STMTNO
  
-        INTEGER I,HASHTB(5003),STEPV
+        INTEGER I,HASHTB(15013),STEPV
         LOGICAL CBLK,NOTFND
  
         SAVE /PUNUMB/,/YCONTX/,HASHTB
@@ -930,16 +930,16 @@ C---------------------------------------------------------
         EXTERNAL ERROR
  
         IF (NSYMS.EQ.0) THEN
-            DO 100 I=1,5003
+            DO 100 I=1,15013
                 HASHTB(I)=0
  100        CONTINUE
-        ELSE IF (NSYMS.EQ.5003) THEN
+        ELSE IF (NSYMS.EQ.15013) THEN
             CALL ERROR('Symbol table overflowed')
         END IF
  
         CBLK=SYMTYP.EQ.2
         NOTFND=.TRUE.
-        NEWSYM=MOD((STRPTR+501)*(PUN+100),5003)+1
+        NEWSYM=MOD((STRPTR+501)*(PUN+100),15013)+1
         STEPV=0
  
  200    IF (HASHTB(NEWSYM).NE.0) THEN
@@ -953,19 +953,19 @@ C---------------------------------------------------------
                     NOTFND=.FALSE.
                 ELSE
                     IF (STEPV.EQ.0)
-     +                  STEPV=MOD((STRPTR+10)*PUN,5003-2)+1
-                    NEWSYM=MOD(NEWSYM+STEPV,5003)+1
+     +                  STEPV=MOD((STRPTR+10)*PUN,15013-2)+1
+                    NEWSYM=MOD(NEWSYM+STEPV,15013)+1
                 END IF
             ELSE
                 IF (STEPV.EQ.0)
-     +              STEPV=MOD((STRPTR+10)*PUN,5003-2)+1
-                NEWSYM=MOD(NEWSYM+STEPV,5003)+1
+     +              STEPV=MOD((STRPTR+10)*PUN,15013-2)+1
+                NEWSYM=MOD(NEWSYM+STEPV,15013)+1
             END IF
             IF (NOTFND) GOTO 200
         END IF
  
         IF (NOTFND) THEN
-            IF (NSYMS.EQ.5003)
+            IF (NSYMS.EQ.15013)
      +          CALL ERROR('Symbol table overflowed')
             NSYMS=NSYMS+1
             SYMBOL(1,NSYMS)=SYMTYP
@@ -1012,7 +1012,7 @@ C    TOOLPACK/1    Release: 3.1
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
@@ -1067,7 +1067,7 @@ C    TOOLPACK/1    Release: 3.1
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
@@ -1117,7 +1117,7 @@ C    TOOLPACK/1    Release: 3.1
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
@@ -1169,7 +1169,7 @@ C    TOOLPACK/1    Release: 3.1
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
@@ -1215,7 +1215,7 @@ C    TOOLPACK/1    Release: 3.1
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
@@ -1266,7 +1266,7 @@ C    TOOLPACK/1    Release: 3.1
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
@@ -1316,7 +1316,7 @@ C    TOOLPACK/1    Release: 3.1
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
@@ -1368,7 +1368,7 @@ C    TOOLPACK/1    Release: 3.1
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
@@ -1390,7 +1390,7 @@ C    TOOLPACK/1    Release: 3.1
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
@@ -1782,7 +1782,7 @@ C    TOOLPACK/1    Release: 3.1
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
@@ -1922,7 +1922,7 @@ C    TOOLPACK/1    Release: 3.1
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
@@ -2026,7 +2026,7 @@ C    TOOLPACK/1    Release: 3.1
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
@@ -2064,7 +2064,7 @@ C    TOOLPACK/1    Release: 3.1
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
@@ -2299,7 +2299,7 @@ C    TOOLPACK/1    Release: 3.1
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
@@ -2343,7 +2343,7 @@ C    TOOLPACK/1    Release: 3.1
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/

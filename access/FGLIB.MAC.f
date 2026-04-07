@@ -36,7 +36,7 @@ C    TOOLPACK/1    Release: 2.5
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
@@ -1705,7 +1705,7 @@ C    TOOLPACK/1    Release: 2.5
 C---------------------------------------------------------
         COMMON/XCSYMS/MODFLG,NSYMS,NPUS,PUIDX,SYMBOL
         INTEGER NSYMS,NPUS,PUIDX(250),
-     +          SYMBOL(8,5003)
+     +          SYMBOL(8,15013)
         LOGICAL MODFLG
  
         SAVE /XCSYMS/
