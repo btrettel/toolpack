@@ -9,6 +9,7 @@ import unittest
 
 # TODO: `<` to `.lt.`, etc.
 # TODO: Make this handle spaces in the variable names, etc.
+# TODO: Contrary to how this is working at present, code and comments don't need to be upper case in Toolpack, only strings.
 
 class line_status(Enum):
     SAME    = 0
